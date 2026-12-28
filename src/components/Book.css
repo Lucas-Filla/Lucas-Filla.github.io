@@ -15,11 +15,7 @@
   --book-height: min(max(100dvh, 480px) - 49px, var(--book-max-height));
   --page-width: calc((var(--book-width) - 2 * var(--cover-side)) / 2);
   --page-height: calc(var(--book-height) - 2 * var(--cover-top));
-  --frame-size: min(
-    var(--page-width) * 0.888 - 64px,
-    465px,
-    var(--page-height) * 0.64
-  );
+  --frame-size: min(var(--page-width) * 0.888 - 64px, 465px, var(--page-height) * 0.64);
 
   position: relative;
   width: var(--book-width);

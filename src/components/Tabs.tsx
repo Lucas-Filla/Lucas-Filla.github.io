@@ -10,13 +10,13 @@ type TabsProps = {
 
 // determine if tab is on left (passed) or right (ahead / current (sticks onto page))
 function getPlace(i: number, chapter: number) {
-  if(i > chapter){
+  if (i > chapter) {
     return 'ahead'
   }
-  if(i < chapter){
+  if (i < chapter) {
     return 'passed'
   }
-  return 'current' 
+  return 'current'
 }
 
 function Tabs({ chapter, path }: TabsProps) {

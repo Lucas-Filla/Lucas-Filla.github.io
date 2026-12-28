@@ -54,7 +54,10 @@ body {
   margin: 0;
   background: var(--desk);
   color: var(--ink);
-  font: 500 var(--text-body) / 1.35 'EB Garamond', Georgia, serif;
+  font:
+    500 var(--text-body) / 1.35 'EB Garamond',
+    Georgia,
+    serif;
 }
 
 h1,

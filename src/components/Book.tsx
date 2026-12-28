@@ -1,13 +1,13 @@
-import type { Spread } from "../spreads.tsx";
-import Copyright from "./Copyright.tsx";
-import Page from "./Page.tsx";
-import Ribbon from "./Ribbon.tsx";
-import Tabs from "./Tabs.tsx";
-import "./Book.css";
+import type { Spread } from '../spreads.tsx'
+import Copyright from './Copyright.tsx'
+import Page from './Page.tsx'
+import Ribbon from './Ribbon.tsx'
+import Tabs from './Tabs.tsx'
+import './Book.css'
 
 type BookProps = {
-  spread: Spread;
-};
+  spread: Spread
+}
 
 function Book({ spread }: BookProps) {
   return (
@@ -22,7 +22,7 @@ function Book({ spread }: BookProps) {
         <Copyright />
       </div>
     </div>
-  );
+  )
 }
 
-export default Book;
+export default Book
