@@ -7,7 +7,7 @@ export function HomePhoto() {
   return (
     <section className="portrait">
       <div className="portrait__frame">
-        <img src="/images/lucas.jpg" alt="Lucas on a rocky ridge, with a green valley behind him" />
+        <img src="/images/lucas.jpg" alt="Me (Lucas) on Mount Mansfield, Vermont" />
       </div>
       <p className="portrait__plate">
         Lucas Filla
