@@ -1,41 +1,109 @@
 :root {
-  --color-bg: #0f0f0f;
-  --color-surface: #1a1a1a;
-  --color-text: #e8e0d5;
-  --color-muted: #7a7068;
-  --color-accent: #c9a96e;
-  --color-border: #2a2a2a;
+  /* Colors */
+  --desk: #c6c6c6;
+  --cover: #553908;
+  --paper: #fffbf4;
+  --paper-edge: #d8d3c9;
+  --ink: #553908;
+  --ink-dark: #4c3102;
+  --card: #ffe9bf;
+  --card-light: #fff0d3;
+  --gold: #d4af37;
+  --ribbon: #9c3b2e;
+  --empty: #d9d9d9;
 
-  --font-display: 'DM Serif Display', Georgia, serif;
-  --font-body: 'DM Sans', sans-serif;
+  /* Tab colors */
+  --tab-home: #ffdb58;
+  --tab-about: #e72525;
+  --tab-projects: #257fe7;
+  --tab-blog: #ca25e7;
+
+  /* Text sizes */
+  --text-title: clamp(2.6rem, 11cqi, 4rem);
+  --text-subtitle: clamp(1.9rem, 7.7cqi, 3rem);
+  --text-heading: 1.75rem;
+  --text-large: 1.25rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  /* Book size and shading */
+  --book-max-width: 1400px;
+  --book-max-height: 850px;
+  --crease-shade: 17%;
+  --book-shadow: 0 5px 14px rgb(40 25 0 / 18%);
+
+  /* Animation times */
+  --flip-time: 500ms;
+  --flip-gap: 130ms;
+  --fade-time: 250ms;
+  --ribbon-time: 130ms;
 }
 
-*, *::before, *::after {
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fade-time: 0ms;
+  }
+}
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-weight: 300;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 500 var(--text-body) / 1.35 'EB Garamond', Georgia, serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
+}
+
+button {
+  color: inherit;
+  font: inherit;
 }
 
 img {
   display: block;
   max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid #1b5fb4;
+  outline-offset: 2px;
+}
+
+.title {
+  font-size: var(--text-title);
+  text-align: center;
+}
+
+.subtitle {
+  font-size: var(--text-subtitle);
+  text-align: center;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
