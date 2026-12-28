@@ -19,6 +19,16 @@ function getPlace(i: number, chapter: number) {
   return 'current'
 }
 
+function getCurrent(tabPath: string, path: string) {
+  if (tabPath === path) {
+    return 'page'
+  }
+  if (path.startsWith(`${tabPath}/`)) {
+    return 'true'
+  }
+  return undefined
+}
+
 function Tabs({ chapter, path }: TabsProps) {
   return (
     <nav className="tabs" aria-label="Chapters">
@@ -34,7 +44,7 @@ function Tabs({ chapter, path }: TabsProps) {
               '--away': Math.abs(i - chapter),
             } as CSSProperties
           }
-          aria-current={item.path === path ? 'page' : undefined}
+          aria-current={getCurrent(item.path, path)}
         >
           {item.name}
         </Link>

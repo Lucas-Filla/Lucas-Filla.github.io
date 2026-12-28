@@ -15,8 +15,12 @@ function Book({ spread }: BookProps) {
       <div className="book">
         <Tabs chapter={spread.chapter} path={spread.path} />
         <main className="book__pages">
-          <Page side="left">{spread.left}</Page>
-          <Page side="right">{spread.right}</Page>
+          <Page key={`left-${spread.chapter}`} side="left">
+            {spread.left}
+          </Page>
+          <Page key={`right-${spread.path}`} side="right">
+            {spread.right}
+          </Page>
         </main>
         <Ribbon />
         <Copyright />

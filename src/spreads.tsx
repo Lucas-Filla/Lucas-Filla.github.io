@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import NotFound from './pages/NotFound.tsx'
 import { chapters } from './data/chapters.ts'
 import { HomePhoto, HomeIntro } from './pages/Home.tsx'
+import { projects } from './data/projects.ts'
+import { ProjectList, ProjectDetail } from './pages/Projects.tsx'
 
 // Allows adding / reordering tabs easily
 const chapterAt = (path: string) => chapters.findIndex((chapter) => chapter.path === path)
@@ -16,6 +18,7 @@ export type Spread = {
 
 export function getSpread(pathname: string): Spread {
   const path = pathname.replace(/\/+$/, '') || '/'
+  const [section, slug, extra] = path.split('/').slice(1)
 
   if (path === '/') {
     return {
@@ -37,13 +40,17 @@ export function getSpread(pathname: string): Spread {
     }
   }
 
-  if (path === '/projects') {
-    return {
-      path,
-      chapter: chapterAt('/projects'),
-      title: 'Projects | Lucas Filla',
-      left: <p>My project list</p>,
-      right: <p>One project</p>,
+  if (section === 'projects' && !extra) {
+    // /projects opens to first project
+    const project = slug ? projects.find((p) => p.slug === slug) : projects[0]
+    if (project) {
+      return {
+        path,
+        chapter: chapterAt('/projects'),
+        title: `${slug ? project.name : 'Projects'} | Lucas Filla`,
+        left: <ProjectList selected={project.slug} />,
+        right: <ProjectDetail project={project} />,
+      }
     }
   }
 
