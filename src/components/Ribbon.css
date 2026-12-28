@@ -1,0 +1,51 @@
+.ribbon {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  z-index: 2;
+  color: #fffbf4;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.ribbon__cloth {
+  display: block;
+  padding: 16px 14px 24px;
+  background: var(--ribbon);
+  /* Cuts the notch off the bottom */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 14px), 0 100%);
+}
+
+.ribbon:hover .ribbon__cloth {
+  filter: brightness(1.12);
+}
+
+.ribbon:focus-visible {
+  outline: none;
+}
+
+.ribbon:focus-visible .ribbon__cloth {
+  outline: 2px solid #fffbf4;
+  outline-offset: -5px;
+}
+
+/* Desktop */
+@media (min-width: 1000px) {
+  .ribbon {
+    top: -12px;
+    right: auto;
+    left: calc(var(--cover-side) + (var(--page-width) - var(--frame-size)) / 2);
+    z-index: 3;
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  }
+
+  .ribbon__cloth {
+    padding: 20px 18px 25px;
+    transition: transform var(--ribbon-time) ease-out;
+  }
+
+  .ribbon:hover .ribbon__cloth {
+    transform: translateY(-5px);
+  }
+}

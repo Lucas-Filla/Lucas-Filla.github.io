@@ -1,0 +1,42 @@
+.tab {
+  display: flex;
+  align-items: center;
+  background: var(--tab-color);
+  color: #000;
+  text-decoration: none;
+}
+
+/* Desktop */
+@media (min-width: 1000px) {
+  .tab {
+    --sticks-out: 46px;
+    --attached: 115px;
+
+    position: absolute;
+    top: calc(48px + var(--row) * 62px);
+    right: calc(0px - var(--sticks-out));
+    z-index: 1;
+    justify-content: flex-end;
+    width: calc(var(--attached) - (var(--away) - 1) * 8px);
+    height: 37px;
+    padding: 0 10px;
+    font-size: 1.25rem;
+    transition: width 150ms;
+  }
+
+  .tab:hover {
+    filter: brightness(1.08);
+  }
+
+  /* The open chapter's tab lies on top of the page */
+  .tab--current {
+    width: clamp(132px, 10.1vw, 146px);
+  }
+
+  /* Chapters you've gone past go to the left side */
+  .tab--passed {
+    right: auto;
+    left: calc(0px - var(--sticks-out));
+    justify-content: flex-start;
+  }
+}
