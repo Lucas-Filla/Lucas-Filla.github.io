@@ -1,0 +1,140 @@
+.map {
+  max-width: min(100%, 470px, 58cqb);
+  margin: 0 auto;
+}
+
+.map__frame {
+  position: relative;
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.state {
+  fill: #ecdfc4;
+  stroke: var(--paper);
+  stroke-width: 2.5;
+}
+
+.state--visited {
+  fill: #c99a4b;
+  stroke-width: 1;
+  cursor: pointer;
+}
+
+.state--visited:hover,
+.state--visited[aria-pressed='true'] {
+  fill: #a97a2e;
+}
+
+.state--visited:focus {
+  outline: none;
+}
+
+.state--visited:focus-visible {
+  stroke: #1b5fb4;
+  stroke-width: 7;
+}
+
+.map__target {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.mountain {
+  pointer-events: none;
+}
+
+.mountain__rock {
+  fill: var(--cover);
+  stroke: var(--paper);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.mountain__snow {
+  fill: var(--paper);
+}
+
+.map__caption {
+  margin-top: 12px;
+  font-size: var(--text-small);
+  font-style: italic;
+  text-align: center;
+}
+
+.map__card {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 160px;
+  padding: 8px;
+  font-size: var(--text-body);
+  background: #fff;
+  border: 1px solid #cdbf9f;
+  animation: fade-in var(--fade-time) ease-out;
+}
+
+.map__photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 110px;
+  margin-bottom: 6px;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.map__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map__photo span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 1px 6px;
+  background: var(--cover);
+  color: #fffbf4;
+  font-size: 0.75rem;
+}
+
+.map__details {
+  font-size: var(--text-small);
+}
+
+.map__steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: var(--text-small);
+}
+
+.map__steps button {
+  width: 36px;
+  height: 28px;
+  background: var(--card);
+  border: 0;
+  cursor: pointer;
+}
+
+.map__close {
+  position: absolute;
+  z-index: 1; 
+  top: -14px;
+  right: -14px;
+  width: 32px;
+  height: 32px;
+  background: var(--cover);
+  color: #fffbf4;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}

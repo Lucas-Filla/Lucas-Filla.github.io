@@ -1,4 +1,5 @@
 import { experience } from '../data/experience.ts'
+import HighPointMap from '../components/HighPointMap.tsx'
 import './About.css'
 
 export function AboutMe() {
@@ -15,6 +16,10 @@ export function AboutMe() {
         Outside of code, I read, run, and I'm trying to reach the high point of every state. Book
         recommendations are always welcome!
       </p>
+      <div className="about__map">
+        <h2>My State High Points</h2>
+        <HighPointMap />
+      </div>
     </section>
   )
 }
@@ -34,7 +39,7 @@ export function Experience() {
               <p className="job__role">{job.role}</p>
               <p className="job__dates">{job.dates}</p>
               <ul>
-                {job.points.map((text) =>(
+                {job.points.map((text) => (
                   <li key={text}>{text}</li>
                 ))}
               </ul>
