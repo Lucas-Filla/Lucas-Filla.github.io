@@ -4,6 +4,7 @@ import { chapters } from './data/chapters.ts'
 import { HomePhoto, HomeIntro } from './pages/Home.tsx'
 import { projects } from './data/projects.ts'
 import { ProjectList, ProjectDetail } from './pages/Projects.tsx'
+import { AboutMe, Experience } from './pages/About.tsx'
 
 // Allows adding / reordering tabs easily
 const chapterAt = (path: string) => chapters.findIndex((chapter) => chapter.path === path)
@@ -35,8 +36,8 @@ export function getSpread(pathname: string): Spread {
       path,
       chapter: chapterAt('/about'),
       title: 'About | Lucas Filla',
-      left: <p>About me</p>,
-      right: <p>My experience</p>,
+      left: <AboutMe />,
+      right: <Experience />,
     }
   }
 

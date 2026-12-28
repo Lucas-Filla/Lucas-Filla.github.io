@@ -1,0 +1,87 @@
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: var(--text-large);
+  line-height: 1.28;
+}
+
+.about .title {
+  margin-bottom: -4px;
+}
+
+.about__map {
+  margin-top: 24px;
+}
+
+.about__map h2 {
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+@media (min-width: 1400px) {
+  .about {
+    margin: 0 -13px -18px;
+  }
+}
+
+.jobs {
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 18px;
+  padding-bottom: 28px;
+  color: var(--ink-dark);
+}
+
+.job:last-child {
+  padding-bottom: 0;
+}
+
+.job:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 46px;
+  top: 64px;
+  bottom: 0;
+  border-left: 1px solid var(--ink);
+}
+
+.job__letters {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 64px;
+  border-radius: 17px;
+  color: #fff;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.job h3 {
+  color: var(--ink);
+  font-size: 1.5rem;
+}
+
+.job__role {
+  color: var(--ink);
+  font-style: italic;
+}
+
+.job__dates {
+  font-size: var(--text-small);
+}
+
+.job ul {
+  margin-top: 8px;
+  padding-left: 18px;
+  list-style: disc;
+  font-weight: 400;
+}
