@@ -42,3 +42,55 @@
 .page__content > * {
   min-height: calc(100cqb - 80px);
 }
+
+/* Signals more to read w/ soft fade and arrow */
+.page::after {
+  content: '';
+  position: absolute;
+  inset: auto 40px 0;
+  height: 84px;
+  background: linear-gradient(transparent, var(--paper) 52%);
+  opacity: 0;
+  transition: opacity 150ms;
+  pointer-events: none;
+}
+
+.page--more::after {
+  opacity: 1;
+}
+
+.page__down {
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 16px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  color: var(--cover);
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 150ms,
+    visibility 150ms,
+    transform 150ms;
+}
+
+.page__down svg {
+  width: 26px;
+  height: 26px;
+}
+
+.page__down:hover {
+  transform: translateY(3px);
+}
+
+.page--more .page__down {
+  opacity: 1;
+  visibility: visible;
+}

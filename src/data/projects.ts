@@ -142,7 +142,7 @@ export const projects: Project[] = [
     about:
       'A desktop app for saving, tagging, and searching pieces of code you want to reuse, with a VSCode extension. Built with a team for class.',
     process: [
-      'I worked on the frontend in QML and helped connect it to the C++ backend. I built the search bar, sorting, favorites, snippet editing, and the grid that shows your snippets.',
+      'In my team I worked on the frontend in QML and helped connect it to the C++ backend. I built the search bar, sorting, favorites, snippet editing, and the grid that shows your snippets.',
       'Copying a snippet to the clipboard was trickier than I expected. I couldn’t get it to work from QML alone, so I wrote a small C++ helper that QML could call.',
       'I learned a lot by working on a team with other students. We each worked on our own branch and required reviews on GitHub, so nobody could merge unreviewed code into main. Merge conflicts still happened a few times, but we solved them on dev before they reached main.',
       'Most of my work was in one large home page file. Next time, I’d split it into smaller pieces, so two people could work on the same page without getting in each other’s way.',
