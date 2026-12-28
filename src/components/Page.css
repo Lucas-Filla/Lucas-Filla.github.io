@@ -1,0 +1,37 @@
+.page {
+  --edges: var(--paper-edge) 0 2px, transparent 2px 8px;
+  --crease: rgb(85 57 8 / var(--crease-shade)), rgb(85 57 8 / calc(var(--crease-shade) / 4)) 45%, transparent;
+
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.page--left {
+  background:
+    linear-gradient(270deg, var(--crease)) right / 9% 100% no-repeat,
+    repeating-linear-gradient(270deg, var(--edges)) left / 32px 100% no-repeat,
+    var(--paper);
+}
+
+.page--right {
+  background:
+    linear-gradient(90deg, var(--crease)) left / 9% 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--edges)) right / 32px 100% no-repeat,
+    var(--paper);
+}
+
+.page__scroll {
+  height: 100%;
+  margin: 0 32px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.page__content {
+  display: flow-root;
+  min-height: 100%;
+  padding: 44px clamp(14px, 5.6cqi, 36px) 36px;
+}

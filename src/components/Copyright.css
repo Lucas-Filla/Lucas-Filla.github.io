@@ -1,0 +1,9 @@
+.copyright {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 24px;
+  color: var(--ink-dark);
+  font-size: var(--text-small);
+  line-height: 24px;
+  text-align: center;
+}
