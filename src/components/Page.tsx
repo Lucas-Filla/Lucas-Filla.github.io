@@ -3,7 +3,7 @@ import Icon from './Icon.tsx'
 import './Page.css'
 
 type PageProps = {
-  side: 'left' | 'right'
+  side: 'left' | 'right' | 'wide'
   children: ReactNode
 }
 

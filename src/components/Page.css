@@ -94,3 +94,27 @@
   opacity: 1;
   visibility: visible;
 }
+
+/* One page across the whole book (for blog posts) */
+.page--wide {
+  grid-column: 1 / -1;
+  background:
+    repeating-linear-gradient(270deg, var(--edges)) left / 32px 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--edges)) right / 32px 100% no-repeat,
+    var(--paper);
+}
+
+/* Blogs get scroll bars instead of arrow cuz length */
+.page--wide .page__scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #b9a67f transparent;
+}
+
+.page--wide .page__down {
+  display: none;
+}
+
+.page--wide::after {
+  height: 56px;
+  background: linear-gradient(transparent, var(--paper));
+}

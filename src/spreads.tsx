@@ -5,6 +5,8 @@ import { HomePhoto, HomeIntro } from './pages/Home.tsx'
 import { projects } from './data/projects.ts'
 import { ProjectList, ProjectDetail } from './pages/Projects.tsx'
 import { AboutMe, Experience } from './pages/About.tsx'
+import { LatestPost, OlderPosts, BlogPost } from './pages/Blog.tsx'
+import { posts } from './lib/posts.ts'
 
 // Allows adding / reordering tabs easily
 const chapterAt = (path: string) => chapters.findIndex((chapter) => chapter.path === path)
@@ -13,8 +15,9 @@ export type Spread = {
   path: string
   chapter: number
   title: string
-  left: ReactNode
-  right: ReactNode
+  left?: ReactNode
+  right?: ReactNode
+  wide?: ReactNode //Only used w/ blog posts
 }
 
 export function getSpread(pathname: string): Spread {
@@ -60,8 +63,20 @@ export function getSpread(pathname: string): Spread {
       path,
       chapter: chapterAt('/blog'),
       title: 'Blog | Lucas Filla',
-      left: <p>Latest Blog</p>,
-      right: <p>Past Blogs</p>,
+      left: <LatestPost />,
+      right: <OlderPosts />,
+    }
+  }
+
+  if (section === 'blog' && !extra) {
+    const post = posts.find((p) => p.slug === slug)
+    if (post) {
+      return {
+        path,
+        chapter: chapterAt('/blog'),
+        title: `${post.title} | Lucas Filla`,
+        wide: <BlogPost post={post} />,
+      }
     }
   }
 
