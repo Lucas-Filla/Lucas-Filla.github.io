@@ -6,9 +6,10 @@ type PhotoViewerProps = {
   photos: Photo[]
   title: string
   onClose: () => void
+  onStep: (by: number) => void
 }
 
-function PhotoViewer({ photos, title, onClose }: PhotoViewerProps) {
+function PhotoViewer({ photos, title, onClose, onStep }: PhotoViewerProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState(0)
   const photo = photos[index]
@@ -23,6 +24,11 @@ function PhotoViewer({ photos, title, onClose }: PhotoViewerProps) {
 
   function step(by: number) {
     setIndex((index + by + photos.length) % photos.length)
+  }
+
+  function changeState(by: number) {
+    setIndex(0)
+    onStep(by)
   }
 
   function handleKey(event: KeyboardEvent) {
@@ -65,6 +71,20 @@ function PhotoViewer({ photos, title, onClose }: PhotoViewerProps) {
           )}
         </figcaption>
       </figure>
+      <button
+        className="viewer__side viewer__side--left"
+        onClick={() => changeState(-1)}
+        aria-label="Previous state"
+      >
+        ←
+      </button>
+      <button
+        className="viewer__side viewer__side--right"
+        onClick={() => changeState(1)}
+        aria-label="Next state"
+      >
+        →
+      </button>
       <button className="viewer__close" onClick={onClose} aria-label="Close photos">
         ×
       </button>

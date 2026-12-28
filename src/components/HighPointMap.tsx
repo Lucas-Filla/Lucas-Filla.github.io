@@ -114,7 +114,12 @@ function HighPointMap() {
       </div>
 
       {viewing && point && (
-        <PhotoViewer photos={point.photos} title={point.peak} onClose={() => setViewing(false)} />
+        <PhotoViewer
+          photos={point.photos}
+          title={point.peak}
+          onClose={() => setViewing(false)}
+          onStep={step}
+        />
       )}
 
       <p className="map__caption">{visited.length} of 50 so far. Pick a state to see the trip.</p>
