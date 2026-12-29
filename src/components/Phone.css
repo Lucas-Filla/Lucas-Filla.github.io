@@ -1,0 +1,18 @@
+.phone {
+  min-height: 100dvh;
+  padding: 8px 8px calc(68px + env(safe-area-inset-bottom));
+  background: var(--cover);
+}
+
+.phone__page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  max-width: 720px;
+  min-height: calc(100dvh - 108px - env(safe-area-inset-bottom));
+  margin: 0 auto;
+  padding: 72px 20px 40px;
+  background: var(--paper);
+  animation: fade-in var(--fade-time) ease-out;
+}

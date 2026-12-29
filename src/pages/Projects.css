@@ -100,7 +100,7 @@
   gap: 4px 20px;
 }
 
-/* Two columns on desktop, one on phones. */
+/* Two columns on desktop and one on phones. */
 @media (min-width: 1000px) {
   .project-list {
     display: flex;
@@ -112,4 +112,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(14px, 5cqi, 32px);
   }
+}
+
+/* For phones */
+.project__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }

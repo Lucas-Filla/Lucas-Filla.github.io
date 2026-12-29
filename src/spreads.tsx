@@ -18,6 +18,7 @@ export type Spread = {
   left?: ReactNode
   right?: ReactNode
   wide?: ReactNode //Only used w/ blog posts
+  phone: ReactNode
 }
 
 export function getSpread(pathname: string): Spread {
@@ -31,6 +32,12 @@ export function getSpread(pathname: string): Spread {
       title: 'Lucas Filla',
       left: <HomePhoto />,
       right: <HomeIntro />,
+      phone: (
+        <>
+          <HomeIntro />
+          <HomePhoto />
+        </>
+      ),
     }
   }
 
@@ -41,6 +48,12 @@ export function getSpread(pathname: string): Spread {
       title: 'About | Lucas Filla',
       left: <AboutMe />,
       right: <Experience />,
+      phone: (
+        <>
+          <Experience />
+          <AboutMe />
+        </>
+      ),
     }
   }
 
@@ -54,6 +67,7 @@ export function getSpread(pathname: string): Spread {
         title: `${slug ? project.name : 'Projects'} | Lucas Filla`,
         left: <ProjectList selected={project.slug} />,
         right: <ProjectDetail project={project} />,
+        phone: slug ? <ProjectDetail project={project} showBack /> : <ProjectList />,
       }
     }
   }
@@ -65,6 +79,12 @@ export function getSpread(pathname: string): Spread {
       title: 'Blog | Lucas Filla',
       left: <LatestPost />,
       right: <OlderPosts />,
+      phone: (
+        <>
+          <LatestPost />
+          <OlderPosts />
+        </>
+      ),
     }
   }
 
@@ -76,6 +96,7 @@ export function getSpread(pathname: string): Spread {
         chapter: chapterAt('/blog'),
         title: `${post.title} | Lucas Filla`,
         wide: <BlogPost post={post} />,
+        phone: <BlogPost post={post} />,
       }
     }
   }
@@ -86,5 +107,6 @@ export function getSpread(pathname: string): Spread {
     title: 'Page not found | Lucas Filla',
     left: null,
     right: <NotFound />,
+    phone: <NotFound />,
   }
 }

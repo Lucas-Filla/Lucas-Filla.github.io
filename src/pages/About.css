@@ -85,3 +85,27 @@
   list-style: disc;
   font-weight: 400;
 }
+
+/* Phones */
+@media (max-width: 999px) {
+  .job {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .job:not(:last-child)::before {
+    left: 32px;
+    top: 46px;
+  }
+
+  .job__letters {
+    height: 46px;
+    border-radius: 12px;
+    font-size: 1.25rem;
+  }
+
+  .job ul {
+    margin-left: -78px;
+    padding-left: 96px;
+  }
+}

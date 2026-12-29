@@ -5,7 +5,7 @@ import { projects, type Project } from '../data/projects.ts'
 import './Projects.css'
 
 type ProjectListProps = {
-  selected: string
+  selected?: string
 }
 
 export function ProjectList({ selected }: ProjectListProps) {
@@ -28,7 +28,7 @@ export function ProjectList({ selected }: ProjectListProps) {
             >
               <h2>{project.name}</h2>
               <p>{project.summary}</p>
-              {project.inProgress && <span className='project-card__status'>In-Progress</span>}
+              {project.inProgress && <span className="project-card__status">In-Progress</span>}
             </Link>
           </li>
         ))}
@@ -39,11 +39,17 @@ export function ProjectList({ selected }: ProjectListProps) {
 
 type ProjectDetailProps = {
   project: Project
+  showBack?: boolean
 }
 
-export function ProjectDetail({ project }: ProjectDetailProps) {
+export function ProjectDetail({ project, showBack }: ProjectDetailProps) {
   return (
     <article className="project">
+      {showBack && (
+        <Link className="project__back" to="/projects">
+          ← All projects
+        </Link>
+      )}
       <h2 className="subtitle">{project.name}</h2>
       <ul className="project__tags">
         {project.tags.map((tag) => (

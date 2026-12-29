@@ -138,3 +138,35 @@
   border-radius: 50%;
   cursor: pointer;
 }
+
+.map__list {
+  display: none;
+}
+
+/* Phones */
+@media (max-width: 999px) {
+  .map__photo {
+    height: 84px;
+  }
+
+  .map__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .map__list button {
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--card);
+    border: 2px solid var(--card);
+  }
+
+  .map__list button[aria-pressed='true'] {
+    border-color: var(--cover);
+  }
+}

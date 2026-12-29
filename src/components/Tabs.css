@@ -6,6 +6,35 @@
   text-decoration: none;
 }
 
+/* Phones */
+@media (max-width: 999px) {
+  .tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 3;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    height: calc(68px + env(safe-area-inset-bottom));
+    padding: 0 max(14px, (100% - 720px) / 2 + 6px);
+    background: var(--cover);
+  }
+
+  .tab {
+    flex: 1;
+    justify-content: center;
+    height: 48px;
+    border-radius: 0 0 10px 10px;
+    font-size: 1rem;
+    box-shadow: inset 0 5px 5px -3px rgb(0 0 0 / 35%);
+  }
+
+  .tab--current {
+    height: 60px;
+    font-weight: 700;
+  }
+}
+
 /* Desktop */
 @media (min-width: 1000px) {
   .tab {

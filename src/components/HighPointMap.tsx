@@ -123,6 +123,15 @@ function HighPointMap() {
       )}
 
       <p className="map__caption">{visited.length} of 50 so far. Pick a state to see the trip.</p>
+      <ul className="map__list">
+        {visited.map((state, i) => (
+          <li key={state.name}>
+            <button onClick={() => toggle(i)} aria-pressed={open === i}>
+              {state.name}
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
