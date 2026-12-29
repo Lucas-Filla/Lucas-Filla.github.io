@@ -7,6 +7,12 @@
   overflow: hidden;
 }
 
+@media (max-width: 999px) {
+  .desk {
+    visibility: hidden;
+  }
+}
+
 /* Window filled to limit */
 .book {
   --cover-side: 37px;

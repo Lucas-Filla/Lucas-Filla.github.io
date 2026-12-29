@@ -1,7 +1,11 @@
 import './Copyright.css'
 
 function Copyright() {
-  return <footer className="copyright">© {new Date().getFullYear()} Lucas Filla</footer>
+  return (
+    <footer className="copyright" suppressHydrationWarning>
+      © {new Date().getFullYear()} Lucas Filla
+    </footer>
+  )
 }
 
 export default Copyright

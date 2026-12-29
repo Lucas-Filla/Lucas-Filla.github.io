@@ -8,7 +8,7 @@ import { getSpread } from './spreads.tsx'
 function App() {
   const { pathname } = useLocation()
   const navigationType = useNavigationType()
-  const isDesktop = useMediaQuery('(min-width: 1000px)')
+  const isDesktop = useMediaQuery('(min-width: 1000px)', true)
   const spread = getSpread(pathname)
 
   useEffect(() => {
