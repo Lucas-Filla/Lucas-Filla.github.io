@@ -2,10 +2,10 @@ import { useState, type CSSProperties } from 'react'
 import { chapters } from '../data/chapters.ts'
 import { useMediaQuery } from '../lib/useMediaQuery.ts'
 import { getSpread, type Spread } from '../spreads.tsx'
+import Tabs, { PageTab } from './Tabs.tsx'
 import Copyright from './Copyright.tsx'
 import Page from './Page.tsx'
 import Ribbon from './Ribbon.tsx'
-import Tabs from './Tabs.tsx'
 import './Book.css'
 
 type Side = 'left' | 'right'
@@ -73,12 +73,13 @@ function Book({ spread }: BookProps) {
   }
 
   // side of turning sheet
-  function sheetSide(side: Side, source: Spread) {
+  function sheetSide(side: Side, source: Spread, tab: number, chapter: number) {
     return (
       <div className={`sheet sheet--${side}`}>
         <Page side={side} cut={Boolean(source.wide)}>
           {source.wide ?? source[side]}
         </Page>
+        <PageTab index={tab} chapter={chapter} />
       </div>
     )
   }
@@ -87,26 +88,37 @@ function Book({ spread }: BookProps) {
   function turningSheets({ from, to, route }: Flip) {
     const count = route.length - 1
 
-    return Array.from({ length: count }, (_, i) => (
-      <div
-        key={`${from.path}>${to.path}-${i}`}
-        className={`leaf leaf--${forward ? 'forward' : 'back'}`}
-        style={{ '--delay': i, '--z-start': count - i, '--z-end': count + i } as CSSProperties}
-        onAnimationEnd={(event) => {
-          // The last sheet landed so
-          if (i === count - 1 && event.animationName.startsWith('turn')) setFlip(null)
-        }}
-      >
-        {sheetSide(forward ? 'right' : 'left', route[i])}
-        {sheetSide(forward ? 'left' : 'right', route[i + 1])}
-      </div>
-    ))
+    return Array.from({ length: count }, (_, i) => {
+      // This tab moves from one side of the book to the other
+      const tab = Math.min(route[i].chapter, route[i + 1].chapter)
+      return (
+        <div
+          key={`${from.path}>${to.path}-${i}`}
+          className={`leaf leaf--${forward ? 'forward' : 'back'}`}
+          style={{ '--delay': i, '--z-start': count - i, '--z-end': count + i } as CSSProperties}
+          onAnimationEnd={(event) => {
+            if (i === count - 1 && event.animationName.startsWith('turn')) setFlip(null)
+          }}
+        >
+          {sheetSide(forward ? 'right' : 'left', route[i], tab, from.chapter)}
+          {sheetSide(forward ? 'left' : 'right', route[i + 1], tab, to.chapter)}
+        </div>
+      )
+    })
   }
+
+  // The chapters whose tabs are on turning pages
+  const turning = flip
+    ? {
+        first: Math.min(flip.from.chapter, flip.to.chapter),
+        last: Math.max(flip.from.chapter, flip.to.chapter) - 1,
+      }
+    : undefined
 
   return (
     <div className="desk">
       <div className="book">
-        <Tabs chapter={spread.chapter} path={spread.path} />
+        <Tabs chapter={spread.chapter} path={spread.path} turning={turning} />
         <main className="book__pages">
           {spread.wide && !flip ? (
             <Page key={spread.path} side="wide" fade={fade.left}>

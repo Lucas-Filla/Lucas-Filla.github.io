@@ -68,4 +68,28 @@
     left: calc(0px - var(--sticks-out));
     justify-content: flex-start;
   }
+
+  /* Hidden while a turning page carries a copy*/
+  .tab--turning {
+    opacity: 0;
+  }
+
+  .tab--turning:not(.tab--current) {
+    width: var(--attached);
+  }
+
+  .sheet > .tab {
+    top: calc(28px + var(--row) * 62px);
+    right: calc(-37px - var(--sticks-out));
+    transition: none;
+  }
+
+  .sheet > .tab:not(.tab--current) {
+    width: var(--attached);
+  }
+
+  .sheet > .tab--passed {
+    right: auto;
+    left: calc(-37px - var(--sticks-out));
+  }
 }
