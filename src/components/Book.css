@@ -33,3 +33,82 @@
   grid-template: 100% / repeat(2, minmax(0, 1fr));
   background: var(--paper);
 }
+
+/* Page Turning deets below */
+.book__turning {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  perspective: 2600px;
+}
+
+.leaf {
+  position: absolute;
+  inset: 0 0 0 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation-duration: var(--flip-time);
+  animation-delay: calc(var(--delay) * var(--flip-gap));
+  animation-fill-mode: both;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.sheet--left {
+  transform: rotateY(180deg);
+}
+
+.sheet > .page {
+  height: 100%;
+}
+
+.sheet--right > .page {
+  clip-path: inset(0 30px 0 0);
+}
+
+.sheet--left > .page {
+  clip-path: inset(0 0 0 30px);
+}
+
+.leaf--forward {
+  animation-name: turn-forward, restack;
+  animation-timing-function: ease-in-out, linear;
+}
+
+.leaf--back {
+  animation-name: turn-back, restack;
+  animation-timing-function: ease-in-out, linear;
+}
+
+@keyframes turn-forward {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes turn-back {
+  from {
+    transform: rotateY(-180deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes restack {
+  0%,
+  49.9% {
+    z-index: var(--z-start);
+  }
+  50%,
+  100% {
+    z-index: var(--z-end);
+  }
+}

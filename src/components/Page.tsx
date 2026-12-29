@@ -4,11 +4,13 @@ import './Page.css'
 
 type PageProps = {
   side: 'left' | 'right' | 'wide'
+  cut?: boolean // for page flipping
+  fade?: boolean // for page flipping
   children: ReactNode
 }
 
 // Sheet of paper for each side of the book. Longer content scrolls inside the page with an arrow showing there's more
-function Page({ side, children }: PageProps) {
+function Page({ side, cut, fade, children }: PageProps) {
   const box = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLDivElement>(null)
   const [canScroll, setCanScroll] = useState(false)
@@ -42,8 +44,13 @@ function Page({ side, children }: PageProps) {
     el.scrollBy({ top: el.clientHeight * 0.8, behavior: lessMotion ? 'auto' : 'smooth' })
   }
 
+  const classes = ['page', `page--${side}`]
+  if (cut) classes.push('page--cut')
+  if (fade) classes.push('page--fade')
+  if (hasMore) classes.push('page--more')
+
   return (
-    <div className={`page page--${side} ${hasMore ? 'page--more' : ''}`}>
+    <div className={classes.join(' ')}>
       <div ref={box} className="page__scroll" tabIndex={canScroll ? 0 : undefined}>
         <div ref={content} className="page__content">
           {children}

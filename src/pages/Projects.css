@@ -59,10 +59,6 @@
   font-size: 1.125rem;
 }
 
-.project {
-  animation: fade-in var(--fade-time) ease-out;
-}
-
 .project__tags {
   display: flex;
   flex-wrap: wrap;

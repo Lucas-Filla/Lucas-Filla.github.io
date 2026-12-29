@@ -105,16 +105,31 @@
 }
 
 /* Blogs get scroll bars instead of arrow cuz length */
-.page--wide .page__scroll {
+.page--wide .page__scroll,
+.page--cut .page__scroll {
   scrollbar-width: thin;
   scrollbar-color: #b9a67f transparent;
 }
 
-.page--wide .page__down {
+.page--wide .page__down,
+.page--cut .page__down {
   display: none;
 }
 
-.page--wide::after {
+.page--wide::after,
+.page--cut::after {
   height: 56px;
   background: linear-gradient(transparent, var(--paper));
+}
+
+.page--fade {
+  animation: fade-in var(--fade-time) ease-out;
+}
+
+.page--cut .page__scroll {
+  width: calc(200% - 64px);
+}
+
+.page--cut.page--right .page__scroll {
+  margin-left: calc(-100% + 32px);
 }
