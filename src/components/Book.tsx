@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { chapters } from '../data/chapters.ts'
 import { useMediaQuery } from '../lib/useMediaQuery.ts'
 import { getSpread, type Spread } from '../spreads.tsx'
@@ -41,6 +41,7 @@ function Book({ spread }: BookProps) {
   const [current, setCurrent] = useState(spread)
   const [flip, setFlip] = useState<Flip | null>(null)
   const [fade, setFade] = useState({ left: false, right: false })
+  const scroll = useRef<Record<string, number>>({})
   const lessMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
 
   // flip to a new chapter, or fade within the same one
@@ -66,6 +67,9 @@ function Book({ spread }: BookProps) {
         side={side}
         cut={Boolean(source.wide)}
         fade={fade[side]}
+        id={getId(side, source)}
+        scroll={scroll}
+        restore={source === flip?.from}
       >
         {source.wide ?? source[side]}
       </Page>
@@ -76,7 +80,13 @@ function Book({ spread }: BookProps) {
   function sheetSide(side: Side, source: Spread, tab: number, chapter: number) {
     return (
       <div className={`sheet sheet--${side}`}>
-        <Page side={side} cut={Boolean(source.wide)}>
+        <Page
+          side={side}
+          cut={Boolean(source.wide)}
+          id={getId(side, source)}
+          scroll={scroll}
+          restore={source === flip?.from}
+        >
           {source.wide ?? source[side]}
         </Page>
         <PageTab index={tab} chapter={chapter} />
@@ -121,7 +131,7 @@ function Book({ spread }: BookProps) {
         <Tabs chapter={spread.chapter} path={spread.path} turning={turning} />
         <main className="book__pages">
           {spread.wide && !flip ? (
-            <Page key={spread.path} side="wide" fade={fade.left}>
+            <Page key={spread.path} side="wide" fade={fade.left} id={spread.path} scroll={scroll}>
               {spread.wide}
             </Page>
           ) : (
