@@ -43,16 +43,21 @@ function getLook(i: number, chapter: number) {
 }
 
 function Tabs({ chapter, path, turning }: TabsProps) {
+  const goingBack = turning && chapter === turning.first
+  const sheets = turning ? turning.last - turning.first + 1 : 1
+
   return (
-    <nav className="tabs" aria-label="Chapters">
+    <nav className="tabs" aria-label="Chapters" style={{ '--sheets': sheets } as CSSProperties}>
       {chapters.map((item, i) => {
         const { className, style } = getLook(i, chapter)
-        const isTurning = (turning && i >= turning.first && i <= turning.last)
+        const isTurning = turning && i >= turning.first && i <= turning.last
+        // Tabs must wait to move til they're covered
+        const isWaiting = turning && (goingBack ? i > turning.last : i < turning.first)
         return (
           <Link
             key={item.path}
             to={item.path}
-            className={`${className} ${isTurning ? 'tab--turning' : ''}`}
+            className={`${className} ${isTurning ? 'tab--turning' : ''} ${isWaiting ? 'tab--waiting' : ''}`}
             style={style}
             aria-current={getCurrent(item.path, path)}
           >

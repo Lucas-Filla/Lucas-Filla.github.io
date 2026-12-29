@@ -74,8 +74,10 @@
     opacity: 0;
   }
 
-  .tab--turning:not(.tab--current) {
-    width: var(--attached);
+  /* Shrinks as the pages land on it */
+  .tab--waiting {
+    transition: width calc(60ms + (var(--sheets) - 1) * var(--flip-gap)) linear
+      calc(var(--flip-time) - 70ms);
   }
 
   .sheet > .tab {
@@ -91,5 +93,30 @@
   .sheet > .tab--passed {
     right: auto;
     left: calc(-37px - var(--sticks-out));
+  }
+
+  /* A page leaving the pile */
+  .leaf--forward > .sheet--right > .tab:not(.tab--current),
+  .leaf--back > .sheet--left > .tab:not(.tab--current) {
+    animation: tab-uncover calc(var(--delay) * var(--flip-gap)) linear;
+  }
+
+  /* A page landed */
+  .leaf--forward > .sheet--left > .tab:not(.tab--current),
+  .leaf--back > .sheet--right > .tab:not(.tab--current) {
+    animation: tab-cover var(--flip-gap) linear
+      calc(var(--flip-time) + var(--delay) * var(--flip-gap)) forwards;
+  }
+}
+
+@keyframes tab-uncover {
+  from {
+    width: calc(var(--attached) - (var(--away) - 1) * 8px);
+  }
+}
+
+@keyframes tab-cover {
+  to {
+    width: calc(var(--attached) - (var(--away) - 1) * 8px);
   }
 }
